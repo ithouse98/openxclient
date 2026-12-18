@@ -7,6 +7,12 @@ short line in plain words, `- **<Short name>**: <what the user can do now>.`; li
 
 ## [Unreleased]
 
+## [0.6.1] - 2026-12-18
+
+### Added
+
+- **Multi-language & Persian (فارسی)**: Switch the interface between English and Persian from Client Settings or the Sign-in screen, with full RTL layout and Vazirmatn (Vazir) typography across all sections.
+
 ## [0.6.0] - 2026-12-18
 
 ### Added
