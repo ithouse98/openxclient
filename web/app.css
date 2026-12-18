@@ -1625,3 +1625,61 @@
   .dash-target { align-self: stretch; min-width: 0; justify-content: flex-start; } .dash-target .nm { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .dash-side > * { min-width: 0; } .dash-gap { gap: 8px; } .dash-col > .pill { align-self: flex-start; }
 }
+
+/* ---------- Multi-language & RTL layout support ---------- */
+.login-lang-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+
+html[dir="rtl"] {
+  --font: "Vazirmatn", "Vazir", "IRANSans", "Segoe UI", Tahoma, system-ui, sans-serif;
+  font-family: var(--font);
+}
+
+html[dir="rtl"] body,
+html[dir="rtl"] button,
+html[dir="rtl"] input,
+html[dir="rtl"] select,
+html[dir="rtl"] textarea {
+  direction: rtl;
+  text-align: right;
+  font-family: var(--font);
+  letter-spacing: 0;
+}
+
+html[dir="rtl"] .ak-toasts {
+  right: auto;
+  left: 16px;
+}
+
+html[dir="rtl"] .tree-chev,
+html[dir="rtl"] .chev {
+  transform: scaleX(-1);
+}
+
+html[dir="rtl"] .tree-row[aria-expanded="true"] .tree-chev,
+html[dir="rtl"] .open > .chev {
+  transform: rotate(90deg);
+}
+
+html[dir="rtl"] code,
+html[dir="rtl"] pre,
+html[dir="rtl"] .mono,
+html[dir="rtl"] input[type="url"],
+html[dir="rtl"] input[type="email"],
+html[dir="rtl"] .cl-keys {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+html[dir="rtl"] .dash-head > :last-child {
+  margin-right: 0;
+  margin-left: 272px;
+}
+
+html[dir="rtl"] .dash-side {
+  padding-left: 0;
+  padding-right: 2px;
+}

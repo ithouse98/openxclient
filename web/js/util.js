@@ -1,5 +1,9 @@
 // Small helpers every view uses: building DOM, icons, dates, search.
 import { icon as kitIcon, toast as kitToast } from '../kit/kit.js';
+import { tr } from './i18n.js';
+
+// Display-only attributes whose string values are translated when a non-English locale is active.
+const UI_ATTRS = new Set(['label', 'placeholder', 'title', 'aria-label', 'caption', 'hint', 'empty']);
 
 // The icon of a toast by its kind: done, a new alarm, a warning, a failure; anything else is information.
 const TOAST_ICONS = { ok: 'done', alarm: 'bell', warn: 'warn', bad: 'error' };
@@ -10,11 +14,12 @@ const TOAST_ICONS = { ok: 'done', alarm: 'bell', warn: 'warn', bad: 'error' };
  * not stacked: a refusal that comes three times stands there once.
  */
 export function toast(text, options = {}) {
+  const shown = typeof text === 'string' ? tr(text) : text;
   const cls = options.kind || '';
   for (const t of document.querySelectorAll('.ak-toasts > .ak-toast:not(.out)')) {
-    if (t.querySelector(':scope > span')?.textContent === String(text) && (cls ? t.classList.contains(cls) : true)) t.remove();
+    if (t.querySelector(':scope > span')?.textContent === String(shown) && (cls ? t.classList.contains(cls) : true)) t.remove();
   }
-  const leave = kitToast(text, options);
+  const leave = kitToast(shown, options);
   const made = document.querySelector('.ak-toasts > .ak-toast:last-child > i');
   if (made && !made.firstChild) made.innerHTML = ic(TOAST_ICONS[cls] || 'infofill');
   return leave;
@@ -26,7 +31,8 @@ export function toast(text, options = {}) {
  * whenever it paints: the name is put back then.
  */
 export function labelled(el, text) {
-  const set = () => { for (const i of el.querySelectorAll('input, textarea')) if (i.getAttribute('aria-label') !== text) i.setAttribute('aria-label', text); };
+  const shown = typeof text === 'string' ? tr(text) : text;
+  const set = () => { for (const i of el.querySelectorAll('input, textarea')) if (i.getAttribute('aria-label') !== shown) i.setAttribute('aria-label', shown); };
   new MutationObserver(set).observe(el, { subtree: true, childList: true, attributes: true, attributeFilter: ['aria-label'] });
   set();
   return el;
@@ -44,7 +50,7 @@ export function h(tag, props, ...kids) {
     else if (key === 'dataset') Object.assign(el.dataset, value);
     else if (key === 'prop') Object.assign(el, value);
     else if (key.startsWith('on') && typeof value === 'function') el.addEventListener(key.slice(2), value);
-    else el.setAttribute(key, value === true ? '' : value);
+    else el.setAttribute(key, value === true ? '' : (UI_ATTRS.has(key) && typeof value === 'string' ? tr(value) : value));
   }
   add(el, kids);
   return el;
@@ -54,7 +60,7 @@ function add(el, kids) {
   for (const kid of kids) {
     if (kid === null || kid === undefined || kid === false) continue;
     if (Array.isArray(kid)) add(el, kid);
-    else el.append(kid instanceof Node ? kid : String(kid));
+    else el.append(kid instanceof Node ? kid : (typeof kid === 'string' ? tr(kid) : String(kid)));
   }
 }
 

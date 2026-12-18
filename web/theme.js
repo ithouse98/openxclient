@@ -9,5 +9,18 @@ try {
   for (const key of Object.keys(localStorage)) if (key === 'mc.user' || key.startsWith('commander.')) localStorage.removeItem(key);
 } catch (e) { /* nothing kept */ }
 try { if (localStorage.getItem('oxc.theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) { /* nothing kept */ }
+// Apply saved language and text direction before first paint so RTL languages do not flash LTR.
+try {
+  const savedLang = localStorage.getItem('oxc.lang');
+  if (savedLang === 'fa') {
+    document.documentElement.lang = 'fa';
+    document.documentElement.dir = 'rtl';
+    document.documentElement.dataset.lang = 'fa';
+  } else if (savedLang) {
+    document.documentElement.lang = savedLang;
+    document.documentElement.dir = 'ltr';
+    document.documentElement.dataset.lang = savedLang;
+  }
+} catch (e) { /* nothing kept */ }
 // The colour of the window frame of the installed app follows the theme (dark is in the page itself).
 try { if (document.documentElement.dataset.theme === 'light') document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#e9e9ee'); } catch (e) { /* stays dark */ }

@@ -1,6 +1,7 @@
 // Start: once the setup of the service account, then sign in with one's own Milestone account, then the shell with the tree and the pages.
 import '../kit/kit.js';
 import { h, fill, ic, icon, byName, matches, plural, kept, keep, toast, findToggle } from './util.js';
+import { lang, setLang, LANGUAGES } from './i18n.js';
 import { get, post, isOutdated, whenSignedOut, whenHeld, whenRefusedAsNoAdmin } from './api.js';
 import { S, watch, reloadAll, refreshStatus, resetAll, signedIn, warningsOf, sortedUsers, groupsOf, membershipsOf, role, user, isAdminRole, isOffShift, isDisabled } from './state.js';
 import { onGo, go, onView } from './nav.js';
@@ -104,9 +105,13 @@ const pause = (ms) => new Promise((done) => { setTimeout(done, still() ? 0 : ms)
  */
 function brandCard(...rows) {
   const m = mark('mark intro');
+  const langSeg = h('ak-seg', { value: lang(), label: 'Language', class: 'login-lang' },
+    LANGUAGES.map((l) => h('option', { value: l.code }, l.native)));
+  langSeg.addEventListener('change', (e) => { if (e.target === langSeg) setLang(e.detail); });
   const card = h('div', { class: 'login enter' },
     h('div', { class: 'brand' }, h('div', {}, wordmark(), h('p', { class: 'tag' }, 'Open client for XProtect®')), m),
-    rows);
+    rows,
+    h('div', { class: 'login-lang-row' }, langSeg));
   [...card.children].forEach((row, i) => row.style.setProperty('--row', i));
   let turn = 0;
   card.mark = (state, forMs = 0) => {

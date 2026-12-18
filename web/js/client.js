@@ -10,6 +10,7 @@
 //   closeSettings()
 import { h, toast, keep, kept } from './util.js';
 import { chime } from './chime.js';
+import { lang, setLang, LANGUAGES } from './i18n.js';
 
 const KEY = 'oxc.client';
 const THEME = 'oxc.theme'; // read by web\theme.js before the page is drawn
@@ -118,6 +119,7 @@ export function openSettings({ install = null } = {}) {
   const app = install && h('div', { class: 'cl-row' }, h('span', {}, 'Install as app'), h('button', { class: 'pill', type: 'button', onclick: async () => { app.remove(); await install(); } }, 'Install'));
   const d = h('ak-dialog', { label: 'Client Settings', class: 'client' },
     oneOf('Theme', theme(), [['dark', 'Dark'], ['light', 'Light']], setTheme),
+    oneOf('Language', lang(), LANGUAGES.map((l) => [l.code, l.native]), (v) => setLang(v)),
     h('div', { class: 'cl-row' }, h('span', {}, 'Smart bar'), keys),
     app,
     h('div', { class: 'cap' }, 'Viewing'),
